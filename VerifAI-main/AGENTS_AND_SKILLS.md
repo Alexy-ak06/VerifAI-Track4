@@ -1,9 +1,9 @@
 # Agent & Skill Documentation: VerifAI
 
 ## Custom Agent
-- **Name**: `VerifAIComplianceAgent`
-- **Role**: Analyzes document payload data to flag missing onboarding credentials.
+- **Name**: `VerifAIForensicAgent`
+- **Role**: Performs Layer 2 visual forensic inspection on campus degrees, internship letters, hackathon awards, and workshop certificates using `qwen/qwen3.8-27b` on Groq LPU.
 
 ## Custom Skill
-- **Name**: `PolicyCheckSkill`
-- **Description**: Validates candidate payloads against Policy HR-17 requirements and outputs structured explainability with confidence metrics.
+- **Name**: `CertificateVerificationSkill`
+- **Description**: Pairs Layer 1 cryptographic SHA-256 + QR registry checks in PostgreSQL with Layer 2 multimodal visual tampering detection to output a deterministic verdict (`AUTHENTIC`, `TAMPERED`, or `UNVERIFIED`) and an immutable audit entry.

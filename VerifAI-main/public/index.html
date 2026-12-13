@@ -3,192 +3,508 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VerifAI - Enterprise Compliance Matrix</title>
+    <title>VerifAI - AWS Serverless Certificate Verification</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <aside class="sidebar">
     <div class="logo">VerifAI</div>
-    <div class="nav-item active" onclick="switchView('view-hub', this)">Matrix Hub</div>
-    <div class="nav-item" onclick="switchView('view-database', this)">Candidate Data</div>
-    <div class="nav-item" onclick="switchView('view-policy', this)">Policy Config</div>
+    <div class="nav-item active" onclick="switchView('view-verify', this)">Verify Certificate</div>
+    <div class="nav-item" onclick="switchView('view-issue', this)">Issue Certificate</div>
+    <div class="nav-item" onclick="switchView('view-registry', this)">Certificate Registry</div>
     <div class="nav-item" onclick="switchView('view-archives', this)">Audit Archives</div>
-    <div class="nav-item" onclick="switchView('view-logs', this)">System Logs</div>
+    <div class="nav-item" onclick="switchView('view-logs', this)">System Telemetry</div>
+
+    <div class="sidebar-footer">
+        <div>TRACK 4 // REAL PAPER</div>
+        <div style="color: var(--neon-green); margin-top: 4px;">AWS + GROQ LPU STACK</div>
+    </div>
 </aside>
 
 <main class="main-content">
-    <header>
-        <h1>Compliance Engine v3.0</h1>
-        <p class="subtitle">Secure Node.js Backend Gateway • Enterprise Compliance Node</p>
+    <header class="top-header">
+        <div>
+            <h1>Real Paper Certificate Verification</h1>
+            <p class="subtitle">DynamoDB Registry • S3 + KMS ECDSA_SHA_256 • Cognito Auth • Qwen 3.8 27B Vision</p>
+        </div>
+        <div class="auth-bar">
+            <span id="authStatusPill" class="auth-pill auth-guest">GUEST VERIFIER</span>
+            <button id="authOpenBtn" class="btn-secondary" style="padding: 8px 14px; font-size: 11px;" onclick="openAuthModal()">ISSUER SIGN IN</button>
+            <button id="authLogoutBtn" class="btn-danger hidden" style="padding: 8px 14px; font-size: 11px;" onclick="logoutIssuer()">SIGN OUT</button>
+        </div>
     </header>
 
-    <!-- VIEW 1: THE MAIN MATRIX HUB -->
-    <div id="view-hub">
+    <!-- VIEW 1: VERIFY CERTIFICATE (PUBLIC) -->
+    <div id="view-verify">
         <div class="metrics-grid" style="margin-bottom: 24px;">
             <div class="metric-card">
-                <div class="metric-value" style="color: var(--neon-cyan);" id="metricNodes">1,432</div>
-                <div class="metric-label">Nodes Processed</div>
+                <div class="metric-value" style="color: var(--neon-cyan);" id="metricIssued">0</div>
+                <div class="metric-label">Issued Certificates</div>
             </div>
             <div class="metric-card">
-                <div class="metric-value" style="color: var(--neon-green);" id="metricRate">98.4%</div>
-                <div class="metric-label">Clearance Rate</div>
+                <div class="metric-value" style="color: var(--neon-green);" id="metricAuthentic">0</div>
+                <div class="metric-label">Verified Authentic</div>
             </div>
             <div class="metric-card">
-                <div class="metric-value" style="color: var(--neon-pink);" id="metricPending">4</div>
-                <div class="metric-label">Manual Overrides Pending</div>
+                <div class="metric-value" style="color: var(--neon-pink);" id="metricFlagged">0</div>
+                <div class="metric-label">Flagged / Revoked</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" style="color: var(--neon-yellow);" id="metricAudits">0</div>
+                <div class="metric-label">Total Audits Logged</div>
             </div>
         </div>
 
-        <div class="card accent-pink" style="margin-bottom: 24px;">
-            <div class="flex-between">
-                <h3 style="margin: 0;">System Analytics: Weekly Clearance Volume</h3>
-                <span class="status-badge status-approved">LIVE STREAM</span>
-            </div>
-            <div class="chart-container">
-                <div class="bar-bg"><div class="bar" style="height: 40%;" data-label="MON"></div></div>
-                <div class="bar-bg"><div class="bar" style="height: 65%;" data-label="TUE"></div></div>
-                <div class="bar-bg"><div class="bar" style="height: 45%;" data-label="WED"></div></div>
-                <div class="bar-bg"><div class="bar" style="height: 80%;" data-label="THU"></div></div>
-                <div class="bar-bg"><div class="bar" style="height: 98%;" data-label="FRI"></div></div>
-                <div class="bar-bg"><div class="bar" style="height: 30%;" data-label="SAT"></div></div>
-                <div class="bar-bg"><div class="bar" style="height: 15%;" data-label="SUN"></div></div>
-            </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-           <div class="card accent-cyan">
-                <h3>API Authentication</h3>
-                <div class="form-group" style="background: rgba(0, 255, 170, 0.05); border: 1px solid var(--neon-green); padding: 16px; text-align: center; border-radius: 4px;">
-                    <p style="color: var(--neon-green); margin: 0; font-family: var(--font-mono); font-size: 14px; letter-spacing: 1px;">
-                        [ 🔒 SECURE UPLINK ACTIVE ]
-                    </p>
-                    <p style="margin: 8px 0 0 0; font-size: 10px; color: var(--text-muted); text-transform: uppercase;">
-                        Groq LPU Node / API Key Encrypted in Server Vault
-                    </p>
+        <div class="two-col-grid">
+            <div class="card accent-cyan">
+                <h3>Two-Layer AWS + AI Verification Pipeline</h3>
+                <div class="pipeline-box">
+                    <div class="pipeline-step">
+                        <span class="step-tag">LAYER 1</span>
+                        <div>
+                            <strong>DynamoDB + AWS KMS + QR Check</strong>
+                            <p>Converts PDF page 1 to PNG (if PDF), computes SHA-256 digest, decodes QR Certificate ID, looks up DynamoDB, and verifies the stored ECDSA_SHA_256 KMS signature.</p>
+                        </div>
+                    </div>
+                    <div class="pipeline-step">
+                        <span class="step-tag tag-pink">LAYER 2</span>
+                        <div>
+                            <strong>AI Visual Forensics (qwen/qwen3.8-27b)</strong>
+                            <p>Extracts recipient, issuer, course/event, date, and ID while scanning for font mismatches, warped seals/logos, and edited text artifacts.</p>
+                        </div>
+                    </div>
                 </div>
-                
-                <!-- NEW HYBRID DYNAMIC DROPDOWN -->
-                <h3 style="margin-top: 30px;">Target Data Index</h3>
-                <div class="form-group" style="display: flex; gap: 10px; margin-bottom: 15px;">
-                    <select id="candidateSelect" onchange="updateSelectedProfile()" style="flex: 1; background: var(--bg-input); border: 1px solid var(--border-dim); color: var(--neon-cyan); padding: 10px; font-family: var(--font-mono); outline: none;">
-                        <!-- Options will be injected here automatically by JavaScript -->
-                    </select>
-                    <button class="btn-secondary" onclick="addNewSubject()" style="padding: 0 15px; font-weight: bold; cursor: pointer;">+ ADD</button>
+                <div class="uplink-banner">
+                    <span>[ AWS DYNAMODB + KMS + S3 + GROQ LPU GATEWAY ACTIVE ]</span>
                 </div>
-
-                <div style="background: rgba(0, 255, 170, 0.05); padding: 16px; border: 1px solid var(--border-dim);">
-                    <p style="margin: 0 0 8px 0; color: var(--text-muted);">Subject: <strong id="candName" style="color: var(--text-main);">...</strong></p>
-                    <p style="margin: 0 0 8px 0; color: var(--text-muted);">Class: <strong id="candRole" style="color: var(--text-main);">...</strong></p>
-                    <p style="margin: 0;">Status: <span id="statusBadge" class="status-badge status-pending">[ READY FOR INGESTION ]</span></p>
-                </div>
-                <!-- END NEW DROPDOWN -->
             </div>
 
             <div class="card accent-pink">
-                <h3>Visual Data Ingestion</h3>
-                <div class="file-drop-area" onclick="document.getElementById('fileInput').click()">
-                    <div id="dropText">
-                        <span style="font-size: 24px; display: block; margin-bottom: 10px;">[ ⛬ ]</span>
-                        INITIATE FILE DROP<br>
-                        <span style="font-size: 11px; color: var(--text-muted);">(Accepts standard PNG/JPG image protocols)</span>
+                <h3>Upload Credential or Scan Real Paper</h3>
+                <div class="upload-scanner-row">
+                    <div class="file-drop-area" onclick="document.getElementById('fileInput').click()">
+                        <div id="dropText">
+                            <span style="font-size: 20px; display: block; margin-bottom: 10px;">[ UPLOAD ]</span>
+                            DROP CERTIFICATE OR CLICK TO BROWSE<br>
+                            <span style="font-size: 11px; color: var(--text-muted);">(Supports PNG, JPG, and native PDF — page 1 auto-converted)</span>
+                        </div>
+                        <div class="file-btn" id="fileBtn">Select Certificate File</div>
+                        <input type="file" id="fileInput" accept="image/png, image/jpeg, application/pdf" onchange="handleFileSelect(event)">
+
+                        <div class="image-wrapper" id="imageWrapper">
+                            <img id="imagePreview" alt="Certificate Preview">
+                            <div class="scan-line" id="scanLine"></div>
+                        </div>
+                        <div id="pdfSelectedBadge" class="pdf-badge hidden"></div>
                     </div>
-                    <div class="file-btn" id="fileBtn">Browse System</div>
-                    <input type="file" id="fileInput" accept="image/png, image/jpeg" onchange="previewImage(event)">
-                    
-                    <div class="image-wrapper" id="imageWrapper">
-                        <img id="imagePreview" alt="Document Preview">
-                        <div class="scan-line" id="scanLine"></div>
+
+                    <div class="camera-scanner-panel">
+                        <button type="button" class="btn-secondary camera-trigger-btn" id="openCameraBtn" onclick="startCameraScanner()">
+                            [ SCAN REAL PAPER WITH CAMERA ]
+                        </button>
+                        <div id="cameraStatusMsg" class="camera-status-msg">
+                            Use webcam or phone camera to photograph a printed certificate for physical-rescan verification.
+                        </div>
+                        <div id="cameraPreviewBox" class="camera-preview-box hidden">
+                            <video id="cameraVideo" autoplay playsinline muted></video>
+                            <div class="btn-group" style="margin-top: 10px;">
+                                <button type="button" class="btn-success" id="captureVerifyBtn" onclick="captureAndVerifyFrame()">[ CAPTURE &amp; VERIFY ]</button>
+                                <button type="button" class="btn-danger" id="stopCameraBtn" onclick="stopCameraScanner()">STOP</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <button class="btn-primary" style="margin-top: 24px;" onclick="runVisionVerification()">[ EXECUTE AI VISION PROTOCOL: HR-17 ]</button>
+        <button class="btn-primary" id="verifyBtn" style="margin-top: 24px;" onclick="runVerification()">
+            [ RUN TWO-LAYER CERTIFICATE VERIFICATION ]
+        </button>
 
-        <div id="resultSection" class="card accent-cyan hidden" style="margin-top: 24px;">
-            <h3>AI Extraction & Analysis (Multi-Agent Swarm)</h3>
-            <div class="response-box" id="aiOutput"></div>
+        <!-- TWO-PANEL VERIFICATION REPORT + COLLAPSIBLE GROQ TELEMETRY -->
+        <div id="resultSection" class="hidden" style="margin-top: 24px;">
+            <div id="urlLookupBanner" class="uplink-banner hidden" style="margin-bottom: 16px;"></div>
 
-            <h4 id="humanOverrideWarning" class="hidden" style="margin-top: 24px; border-top: 1px solid var(--border-dim); padding-top: 16px; color: var(--neon-yellow); letter-spacing: 1px;">WARNING: HUMAN-IN-THE-LOOP OVERRIDE REQUIRED</h4>
-            
-            <div class="btn-group hidden" id="actionButtons" style="display: flex; gap: 10px; margin-top: 15px;">
-                <button class="btn-success" onclick="grantClearance()" style="flex: 1; padding: 12px; font-weight: bold;">GRANT CLEARANCE</button>
-                <button class="btn-danger" onclick="purgeRecord()" style="flex: 1; padding: 12px; font-weight: bold;">PURGE / REJECT</button>
+            <div class="two-col-grid report-cards-grid">
+                <!-- CARD 1: TRUTHFULNESS & FORENSIC INTEGRITY -->
+                <div class="card trust-report-card" id="trustReportCard">
+                    <div class="trust-header">
+                        <div>
+                            <div class="trust-kicker">CARD 1 // TRUTHFULNESS &amp; FORENSIC INTEGRITY</div>
+                            <h2 id="trustVerdictTitle" style="margin: 6px 0 4px 0;">ANALYZING...</h2>
+                            <p id="trustVerdictSummary" class="trust-summary"></p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+                            <div id="verdictBadge" class="verdict-pill verdict-unverified">PENDING</div>
+                            <div id="verificationModeBadge" class="mode-pill">MODE: —</div>
+                        </div>
+                    </div>
+
+                    <div class="kv-list" id="layer1Details" style="margin-top: 16px;"></div>
+
+                    <div id="qrLinkRow" class="qr-link-box hidden">
+                        <span class="kv-key">QR Verification URL</span>
+                        <a id="qrExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="qr-link-anchor"></a>
+                    </div>
+
+                    <div class="score-bar-wrap">
+                        <div class="flex-between" style="margin-bottom: 6px;">
+                            <span class="kv-key">Visual Integrity Score (qwen/qwen3.8-27b)</span>
+                            <span id="visualScoreValue" style="font-weight: 700; color: var(--neon-cyan);">0 / 100</span>
+                        </div>
+                        <div class="score-bar-track">
+                            <div id="visualScoreFill" class="score-bar-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="forensic-notes-box">
+                        <div class="forensic-notes-title">Forensic Notes &amp; Integrity Checks</div>
+                        <p id="forensicNotesText" style="margin: 6px 0 0 0; line-height: 1.6;"></p>
+                        <ul id="tamperingList" class="tampering-list hidden"></ul>
+                        <div id="fieldComparisonBox" class="field-comparison-box hidden"></div>
+                    </div>
+
+                    <div class="btn-group" id="humanActionsRow" style="margin-top: 18px; flex-wrap: wrap;">
+                        <button class="btn-secondary" onclick="logHumanReview()" style="flex: 1;">LOG HUMAN REVIEW NOTE</button>
+                        <button class="btn-warn hidden" id="btnFlagCert" onclick="updateActiveCertStatus('FLAGGED')" style="flex: 1;">FLAG CERTIFICATE</button>
+                        <button class="btn-danger hidden" id="btnRevokeCert" onclick="updateActiveCertStatus('REVOKED')" style="flex: 1;">REVOKE CERTIFICATE</button>
+                        <button class="btn-secondary" onclick="downloadTrustReport()" style="flex: 1;">DOWNLOAD REPORT (.TXT)</button>
+                    </div>
+                </div>
+
+                <!-- CARD 2: EXTRACTED CERTIFICATE DATA -->
+                <div class="card accent-cyan" id="extractedDataCard">
+                    <div class="flex-between" style="margin-bottom: 14px; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border-dim); padding-bottom: 14px;">
+                        <div>
+                            <div class="trust-kicker">CARD 2 // STRUCTURED METADATA</div>
+                            <h3 style="margin: 4px 0 0 0;">Extracted Certificate Data</h3>
+                        </div>
+                        <button type="button" class="btn-secondary" id="copyExtractedJsonBtn" style="padding: 8px 12px; font-size: 11px;" onclick="copyExtractedJson()">
+                            [ COPY EXTRACTED JSON ]
+                        </button>
+                    </div>
+
+                    <table class="extracted-table">
+                        <tbody id="layer2Details"></tbody>
+                    </table>
+
+                    <div id="publicCertActionBox" class="hidden" style="margin-top: 16px;">
+                        <a id="publicCertS3Link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display: inline-block; text-decoration: none; font-size: 11px; padding: 8px 14px;">
+                            [ VIEW ORIGINAL SIGNED PNG IN S3 ]
+                        </a>
+                    </div>
+                </div>
             </div>
+
+            <details class="telemetry-drawer" id="telemetryDrawer" style="margin-top: 16px;">
+                <summary>
+                    <span>&gt; GROQ LPU TELEMETRY STREAM &amp; RAW MODEL OUTPUT</span>
+                    <span id="telemetryMeta" style="color: var(--neon-cyan); font-size: 11px;">qwen/qwen3.8-27b</span>
+                </summary>
+                <div class="response-box" id="aiTelemetryOutput" style="margin-top: 12px;"></div>
+            </details>
         </div>
 
         <div class="card accent-green" style="margin-bottom: 40px; margin-top: 24px;">
-            <div class="flex-between" style="margin-bottom: 15px;">
-                <h3 style="margin: 0;">Encrypted Audit Trail</h3>
-                <button class="btn-secondary" style="font-size: 11px; padding: 8px 12px;" onclick="downloadReport()">[ DOWNLOAD .TXT ]</button>
+            <div class="flex-between" style="margin-bottom: 12px;">
+                <h3 style="margin: 0;">Live Session Activity</h3>
+                <button class="btn-secondary" style="font-size: 11px; padding: 6px 12px;" onclick="switchView('view-archives', document.querySelectorAll('.nav-item')[3])">[ VIEW DYNAMODB AUDIT VAULT ]</button>
             </div>
-            <div class="audit-log" id="auditLog">
-                > System Matrix Initialized.<br>> Awaiting data packet injection...
+            <div class="audit-log" id="sessionLog">
+                &gt; VerifAI AWS Serverless Matrix initialized. Ready for PNG, JPG, or PDF verification.
             </div>
         </div>
     </div>
 
-    <!-- VIEW 2: CANDIDATE DATABASE VIEW -->
-    <div id="view-database" class="hidden">
-        <div class="card accent-pink">
-            <div class="flex-between" style="margin-bottom: 20px;">
-                <h3 style="margin: 0;">Global Candidate Index</h3>
-                <input type="text" placeholder="Search matrix..." style="width: 250px; padding: 8px;">
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Subject Name</th>
-                        <th>Assigned Class / Role</th>
-                        <th>Ingestion Date</th>
-                        <th>Compliance Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="candidateTableBody"></tbody>
-            </table>
+    <!-- VIEW 2: ISSUE CERTIFICATE & BULK WORKFLOW (COGNITO PROTECTED) -->
+    <div id="view-issue" class="hidden">
+        <div id="issuerAuthNotice" class="uplink-banner" style="margin-bottom: 20px; border-color: var(--neon-yellow); color: var(--neon-yellow); background: rgba(252, 238, 10, 0.05);">
+            [ COGNITO ISSUER AUTH REQUIRED FOR MINTING &amp; BULK ISSUANCE — CLICK "ISSUER SIGN IN" IN HEADER ]
         </div>
-    </div>
 
-    <!-- VIEW 3: ACTIVE POLICY CONFIGURATOR -->
-    <div id="view-policy" class="hidden">
-        <div class="card accent-cyan">
-            <h3>Compliance Policy Configuration (HR-17)</h3>
-            <p style="color: var(--text-muted); margin-bottom: 20px;">Modify evaluation constraints. The Node.js backend gateway dynamically routes these directives during document verification.</p>
-            
+        <div class="two-col-grid">
+            <div class="card accent-cyan">
+                <h3>Issue Single Certificate (KMS + S3 + DynamoDB)</h3>
+                <p style="color: var(--text-muted); margin-bottom: 18px;">
+                    Generates a unique Certificate ID with embedded QR, signs its SHA-256 digest using AWS KMS (ECDSA_SHA_256), uploads PNG to S3, and writes to DynamoDB.
+                </p>
+
+                <form id="issueForm" onsubmit="submitIssueForm(event)">
+                    <div class="form-group">
+                        <label for="issueRecipient">Recipient Full Name</label>
+                        <input type="text" id="issueRecipient" placeholder="e.g. Ananya Verma" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="issueEmail">Recipient Email (Optional)</label>
+                        <input type="email" id="issueEmail" placeholder="e.g. ananya@campus.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="issueIssuer">Issuing Institution / Organizer</label>
+                        <input type="text" id="issueIssuer" placeholder="e.g. KIIT University / HackFest 2026" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="issueEvent">Degree / Course / Event Title</label>
+                        <input type="text" id="issueEvent" placeholder="e.g. B.Tech Computer Science / Track 4 Winner" required>
+                    </div>
+                    <div class="two-col-grid" style="gap: 12px;">
+                        <div class="form-group">
+                            <label for="issueDate">Issue Date</label>
+                            <input type="date" id="issueDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="issueCategory">Certificate Category</label>
+                            <select id="issueCategory">
+                                <option value="HACKATHON CERTIFICATE">Hackathon Certificate</option>
+                                <option value="DEGREE CERTIFICATE">Degree Certificate</option>
+                                <option value="INTERNSHIP LETTER">Internship Letter</option>
+                                <option value="WORKSHOP CERTIFICATE">Workshop Certificate</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="issueTemplateTheme">Template Theme</label>
+                        <select id="issueTemplateTheme">
+                            <option value="university_gold">University Academic Gold</option>
+                            <option value="hackathon_dark">Hackathon Cyber Dark</option>
+                            <option value="corporate_blue">Corporate Merit Blue</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" id="issueSubmitBtn">[ MINT PNG + DUAL KMS SIGN + UPLOAD S3 ]</button>
+                </form>
+            </div>
+
+            <div class="card accent-green">
+                <h3>Issued Certificate &amp; AWS Artifact</h3>
+                <div id="issuedEmptyState" style="color: var(--text-muted); padding: 40px 10px; text-align: center;">
+                    Submit the form as an authenticated Cognito issuer to mint a KMS-signed PNG certificate stored in S3 &amp; DynamoDB.
+                </div>
+                <div id="issuedResultBox" class="hidden">
+                    <div class="kv-list" id="issuedMetadataList" style="margin-bottom: 14px;"></div>
+                    <div style="border: 1px solid var(--neon-cyan); padding: 8px; background: #000; text-align: center;">
+                        <img id="issuedCertPreview" alt="Issued Certificate PNG" style="max-width: 100%; max-height: 280px;">
+                    </div>
+                    <div class="btn-group" style="margin-top: 14px; flex-wrap: wrap;">
+                        <button class="btn-success" onclick="downloadIssuedCertificate()">DOWNLOAD CERTIFICATE (.PNG)</button>
+                        <a id="issuedPresignedLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center; padding: 12px 16px;">OPEN S3 PRESIGNED URL</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BULK ISSUE (CSV / JSON) + SES / STEP FUNCTIONS -->
+        <div class="card accent-pink" style="margin-top: 24px;">
+            <div class="flex-between" style="margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <h3 style="margin: 0;">Bulk Issue &amp; Delivery Workflow (CSV / JSON)</h3>
+                    <p style="color: var(--text-muted); margin: 4px 0 0 0; font-size: 12px;">
+                        Triggers AWS Step Functions (if configured) or deterministic Node pipeline: Mint QR -&gt; KMS Sign -&gt; S3 Upload -&gt; DynamoDB -&gt; Amazon SES Email.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" class="btn-secondary" style="padding: 8px 12px; font-size: 11px;" onclick="loadSampleBulkCsv()">LOAD SAMPLE CSV</button>
+                    <label class="btn-secondary" style="padding: 8px 12px; font-size: 11px; margin: 0; cursor: pointer;">
+                        UPLOAD CSV/JSON
+                        <input type="file" id="bulkFileInput" accept=".csv,.json,text/csv,application/json" onchange="handleBulkFileUpload(event)">
+                    </label>
+                </div>
+            </div>
+
+            <div class="two-col-grid" style="gap: 12px; margin-bottom: 12px; grid-template-columns: repeat(3, 1fr);">
+                <div class="form-group" style="margin: 0;">
+                    <label for="bulkDefaultIssuer">Default Issuing Organization</label>
+                    <input type="text" id="bulkDefaultIssuer" value="KIIT University Hackathon Committee">
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label for="bulkDefaultCategory">Default Category</label>
+                    <select id="bulkDefaultCategory">
+                        <option value="HACKATHON CERTIFICATE">Hackathon Certificate</option>
+                        <option value="WORKSHOP CERTIFICATE">Workshop Certificate</option>
+                        <option value="INTERNSHIP LETTER">Internship Letter</option>
+                        <option value="DEGREE CERTIFICATE">Degree Certificate</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label for="bulkDefaultTheme">Default Template Theme</label>
+                    <select id="bulkDefaultTheme">
+                        <option value="university_gold">University Academic Gold</option>
+                        <option value="hackathon_dark">Hackathon Cyber Dark</option>
+                        <option value="corporate_blue">Corporate Merit Blue</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="form-group">
-                <label for="policyInput">Active Policy Directive</label>
-                <textarea id="policyInput" rows="5" style="width: 100%; background: var(--bg-input); border: 1px solid var(--border-dim); color: var(--neon-cyan); padding: 12px; font-family: var(--font-mono); font-size: 13px; outline: none;">Company Policy HR-17: Mandatory Verification of Highest Degree Certificate. Check if the university name is authentic, graduation year is valid, and candidate name matches records precisely.</textarea>
+                <label for="bulkInputText">Recipients (CSV: recipient_name, email, event_or_course, issue_date — or JSON array)</label>
+                <textarea id="bulkInputText" rows="5" placeholder="recipient_name, email, event_or_course, issue_date&#10;Ananya Verma, ananya@campus.edu, Track 4 Real Paper Winner, 2026-12-13"></textarea>
             </div>
-            <button class="btn-primary" onclick="alert('Policy constraints committed to backend memory vector.')">[ COMMIT DIRECTIVE ]</button>
+
+            <button type="button" class="btn-primary" id="bulkSubmitBtn" onclick="submitBulkIssuance()">[ EXECUTE BULK ISSUANCE &amp; SES WORKFLOW ]</button>
+
+            <div id="bulkResultsSection" class="hidden" style="margin-top: 18px; overflow-x: auto;">
+                <div id="bulkModeBanner" style="margin-bottom: 10px; color: var(--neon-cyan); font-size: 12px;"></div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Recipient</th>
+                            <th>Cert ID</th>
+                            <th>S3 Key</th>
+                            <th>Mint / KMS / S3 / DDB</th>
+                            <th>SES / Workflow</th>
+                            <th>Download</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bulkResultsBody"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 
-    <!-- VIEW 4: SYSTEM TELEMETRY LOGS -->
+    <!-- VIEW 3: CERTIFICATE REGISTRY (PUBLIC READ, COGNITO FLAG/REVOKE) -->
+    <div id="view-registry" class="hidden">
+        <div class="card accent-pink">
+            <div class="flex-between" style="margin-bottom: 16px; gap: 12px; flex-wrap: wrap;">
+                <h3 style="margin: 0;">DynamoDB Issued Certificate Registry</h3>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="registrySearch" placeholder="Search ID, recipient, issuer..." style="width: 260px; padding: 8px;" oninput="loadRegistry()">
+                    <button class="btn-secondary" style="padding: 8px 14px; font-size: 11px;" onclick="loadRegistry()">[ REFRESH ]</button>
+                </div>
+            </div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cert ID</th>
+                            <th>Recipient</th>
+                            <th>Issuer</th>
+                            <th>Event / Course</th>
+                            <th>Issue Date</th>
+                            <th>SHA-256 / KMS</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registryTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW 4: AUDIT ARCHIVES (PUBLIC READ) -->
+    <div id="view-archives" class="hidden">
+        <div class="card accent-pink">
+            <div class="flex-between" style="margin-bottom: 16px;">
+                <div>
+                    <h3 style="margin: 0;">Immutable Audit Vault (DynamoDB)</h3>
+                    <p style="color: var(--text-muted); margin: 4px 0 0 0;">Append-only record of all issuances, verifications, KMS checks, and Flag/Revoke actions.</p>
+                </div>
+                <button class="btn-secondary" style="font-size: 11px; padding: 8px 14px;" onclick="loadAuditArchives()">[ REFRESH VAULT ]</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Verdict</th>
+                            <th>Cert ID</th>
+                            <th>Hash / KMS</th>
+                            <th>Uploaded SHA-256</th>
+                            <th>Actor</th>
+                            <th>Forensic Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="auditTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW 5: SYSTEM TELEMETRY -->
     <div id="view-logs" class="hidden">
         <div class="card accent-green">
             <div class="flex-between" style="margin-bottom: 15px;">
-                <h3 style="margin: 0;">Node.js Server Telemetry Logs</h3>
+                <h3 style="margin: 0;">Backend Gateway, AWS &amp; Groq LPU Telemetry</h3>
                 <button class="btn-secondary" style="font-size: 11px; padding: 8px 12px;" onclick="fetchServerLogs()">[ REFRESH TELEMETRY ]</button>
             </div>
-            <div class="audit-log" id="serverLogsContainer" style="height: 350px; color: var(--neon-green);">
-                > Fetching live logs from Node backend gateway...
-            </div>
-        </div>
-    </div>
-
-    <!-- VIEW 5: AUDIT ARCHIVES (RAW VAULT) -->
-    <div id="view-archives" class="hidden">
-        <div class="card accent-pink">
-            <h3>Deep Secure Vault (Raw Matrix Archives)</h3>
-            <p style="color: var(--text-muted); margin-bottom: 20px;">Encrypted historical compliance payloads.</p>
-            <div class="audit-log" id="archiveVault" style="height: 400px; color: var(--neon-pink); overflow-y: auto;">
-                > Vault decrypted.<br>> Awaiting query...
+            <div class="audit-log" id="serverLogsContainer" style="height: 420px; color: var(--neon-green);">
+                &gt; Fetching live logs from Node.js gateway...
             </div>
         </div>
     </div>
 </main>
+
+<!-- COGNITO ISSUER LOGIN / SIGN-UP MODAL -->
+<div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-card card accent-cyan">
+        <div class="flex-between" style="margin-bottom: 16px;">
+            <h3 style="margin: 0;">Amazon Cognito Issuer Authentication</h3>
+            <button class="btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="closeAuthModal()">X</button>
+        </div>
+
+        <div class="modal-tabs">
+            <button type="button" class="modal-tab active" id="tabBtnLogin" onclick="switchAuthTab('login')">Sign In</button>
+            <button type="button" class="modal-tab" id="tabBtnSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+            <button type="button" class="modal-tab" id="tabBtnConfirm" onclick="switchAuthTab('confirm')">Confirm Code</button>
+        </div>
+
+        <!-- LOGIN PANEL -->
+        <form id="loginForm" onsubmit="submitCognitoLogin(event)">
+            <div class="form-group">
+                <label for="loginUsername">Issuer Email / Username</label>
+                <input type="text" id="loginUsername" required placeholder="issuer@campus.edu">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required placeholder="Enter Cognito password">
+            </div>
+            <button type="submit" class="btn-primary" id="loginSubmitBtn">[ AUTHENTICATE VIA COGNITO ]</button>
+        </form>
+
+        <!-- NEW PASSWORD CHALLENGE PANEL -->
+        <form id="challengeForm" class="hidden" onsubmit="submitNewPasswordChallenge(event)">
+            <p style="color: var(--neon-yellow); font-size: 12px; margin-bottom: 12px;">
+                First-time Cognito login requires setting a permanent password.
+            </p>
+            <div class="form-group">
+                <label for="challengeNewPassword">New Password</label>
+                <input type="password" id="challengeNewPassword" required placeholder="Enter new permanent password">
+            </div>
+            <button type="submit" class="btn-primary">[ SET PASSWORD &amp; SIGN IN ]</button>
+        </form>
+
+        <!-- SIGNUP PANEL -->
+        <form id="signupForm" class="hidden" onsubmit="submitCognitoSignup(event)">
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" placeholder="e.g. Dr. R. Sen">
+            </div>
+            <div class="form-group">
+                <label for="signupEmail">Issuer Email</label>
+                <input type="email" id="signupEmail" required placeholder="issuer@campus.edu">
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" required placeholder="Min 8 chars, upper, lower, number, symbol">
+            </div>
+            <button type="submit" class="btn-primary" id="signupSubmitBtn">[ CREATE COGNITO ISSUER ]</button>
+        </form>
+
+        <!-- CONFIRM CODE PANEL -->
+        <form id="confirmForm" class="hidden" onsubmit="submitCognitoConfirm(event)">
+            <div class="form-group">
+                <label for="confirmUsername">Issuer Email / Username</label>
+                <input type="text" id="confirmUsername" required placeholder="issuer@campus.edu">
+            </div>
+            <div class="form-group">
+                <label for="confirmCode">Verification Code</label>
+                <input type="text" id="confirmCode" required placeholder="6-digit code from email">
+            </div>
+            <button type="submit" class="btn-primary">[ CONFIRM ACCOUNT ]</button>
+        </form>
+
+        <div id="authModalMessage" style="margin-top: 12px; font-size: 12px; color: var(--neon-yellow);"></div>
+    </div>
+</div>
 
 <script src="app.js"></script>
 </body>

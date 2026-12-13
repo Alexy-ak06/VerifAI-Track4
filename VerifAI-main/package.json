@@ -19,10 +19,22 @@
   },
   "homepage": "https://github.com/Alexy-ak06/VerifAI#readme",
   "dependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.1189.0",
+    "@aws-sdk/client-dynamodb": "^3.1189.0",
+    "@aws-sdk/client-kms": "^3.1189.0",
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/client-ses": "^3.1189.0",
+    "@aws-sdk/client-sfn": "^3.1189.0",
+    "@aws-sdk/lib-dynamodb": "^3.1189.0",
+    "@aws-sdk/s3-request-presigner": "^3.1189.0",
+    "aws-jwt-verify": "^5.2.1",
     "body-parser": "^2.3.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "pg": "^8.22.0"
+    "jsqr": "^1.4.0",
+    "pdf-to-png-converter": "^4.3.0",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4"
   }
 }
